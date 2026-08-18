@@ -1,0 +1,245 @@
+/* ==========================================================================
+   1. 기본 설정 및 CSS 변수 지정
+   ========================================================================== */
+:root {
+    --bg-dark: #0f1115;          /* 깊고 어두운 밤하늘 배경색 */
+    --card-bg: #181b20;          /* 카드 및 요소 배경색 */
+    --text-primary: #f0f2f5;     /* 편안하고 밝은 메인 글자색 */
+    --text-secondary: #a0a5b1;   /* 보조 글자색 */
+    --accent-olive: #8a9a5b;     /* 세련된 올리브 그린 포인트 컬러 */
+    --accent-glow: rgba(138, 154, 91, 0.35); /* 은은하게 빛나는 올리브 오라 */
+    --font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: var(--font-family);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ==========================================================================
+   2. 인터랙티브 배경 효과 (Glow Orbs)
+   ========================================================================== */
+.interactive-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.5;
+    transition: transform 0.2s ease-out;
+}
+
+.orb-1 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, var(--accent-olive) 0%, transparent 70%);
+    top: 20%;
+    left: 15%;
+}
+
+.orb-2 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, #4a5d32 0%, transparent 70%);
+    bottom: 10%;
+    right: 15%;
+}
+
+/* ==========================================================================
+   3. 상단 네비게이션 바
+   ========================================================================== */
+header {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+    background-color: rgba(15, 17, 21, 0.75);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 2rem;
+}
+
+.logo {
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--text-primary);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 1rem;
+    font-weight: 500;
+    position: relative;
+    padding-bottom: 6px;
+    transition: color 0.3s ease;
+}
+
+/* 마우스 올릴 때 효과 */
+.nav-links a:hover {
+    color: var(--accent-olive);
+}
+
+/* 현재 활성화된 페이지 밑줄 효과 */
+.nav-links a.active {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.nav-links a.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2.5px;
+    background-color: var(--accent-olive);
+    border-radius: 2px;
+    box-shadow: 0 0 8px var(--accent-glow);
+}
+
+/* ==========================================================================
+   4. 메인 컨텐츠 레이아웃 (정중앙 정렬)
+   ========================================================================== */
+.hero-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem 2rem;
+}
+
+.hero-content {
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ==========================================================================
+   5. 프로필 이미지 스타일링
+   ========================================================================== */
+.profile-wrapper {
+    margin-bottom: 2rem;
+}
+
+.profile-img {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3.5px solid var(--accent-olive);
+    box-shadow: 0 0 25px var(--accent-glow), inset 0 0 15px var(--accent-glow);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.profile-img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 35px rgba(138, 154, 91, 0.6);
+}
+
+/* ==========================================================================
+   6. 텍스트 및 버튼 스타일
+   ========================================================================== */
+.typing-text {
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.4;
+    min-height: 6.2rem;
+    margin-bottom: 1rem;
+    word-break: keep-all;
+}
+
+/* 타이핑 커서 애니메이션 */
+.cursor {
+    display: inline-block;
+    color: var(--accent-olive);
+    font-weight: 300;
+    animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.hero-subtext {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-bottom: 2.5rem;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1.2rem;
+}
+
+.btn {
+    padding: 0.8rem 1.8rem;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: var(--accent-olive);
+    color: #0f1115;
+    box-shadow: 0 4px 15px var(--accent-glow);
+}
+
+.btn-primary:hover {
+    background-color: #9ab066;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(138, 154, 91, 0.5);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--accent-olive);
+}
+
+.btn-secondary:hover {
+    background-color: rgba(138, 154, 91, 0.1);
+    transform: translateY(-2px);
+}

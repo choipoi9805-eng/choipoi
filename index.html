@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김미래 | Portfolio - Home</title>
+    <!-- 공통 스타일시트 연결 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 인터랙티브 배경 오브젝트 -->
+    <div class="interactive-bg">
+        <div class="glow-orb orb-1" id="orb1"></div>
+        <div class="glow-orb orb-2" id="orb2"></div>
+    </div>
+
+    <!-- 상단 네비게이션 바 -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">KMRAE.AI</div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="works.html">Works</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 메인 컨텐츠 영역 -->
+    <main class="hero-container">
+        <div class="hero-content">
+            <!-- 가상 인물 프로필 이미지 -->
+            <div class="profile-wrapper">
+                <img src="kim-mirae.png" alt="김미래 프로필" class="profile-img">
+            </div>
+
+            <!-- 타이핑 애니메이션 영역 -->
+            <h1 class="typing-text"><span id="typewriter"></span><span class="cursor">|</span></h1>
+            
+            <p class="hero-subtext">AI 활용 마케터 김미래의 포트폴리오 사이트입니다.</p>
+            
+            <div class="hero-buttons">
+                <a href="about.html" class="btn btn-primary">소개 보기</a>
+                <a href="works.html" class="btn btn-secondary">프로젝트 보기</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- 타이핑 및 마우스 반응형 인터랙션 스크립트 -->
+    <script>
+        // 1. 타이핑 효과 스크립트
+        const text = "데이터로 읽고, AI로 실행하는 하이브리드 인재, 김미래입니다.";
+        const typewriterElement = document.getElementById("typewriter");
+        let index = 0;
+
+        function typeWriter() {
+            if (index < text.length) {
+                typewriterElement.textContent += text.charAt(index);
+                index++;
+                setTimeout(typeWriter, 80); // 글자 출력 속도 (밀리초 단위)
+            }
+        }
+
+        // 페이지 로드 시 타이핑 시작
+        window.addEventListener("DOMContentLoaded", typeWriter);
+
+        // 2. 마우스 이동에 반응하는 은은한 배경 오라(Orb) 스크립트
+        const orb1 = document.getElementById("orb1");
+        const orb2 = document.getElementById("orb2");
+
+        document.addEventListener("mousemove", (e) => {
+            const mouseX = e.clientX;
+            const mouseY = e.clientY;
+
+            // 마우스 위치에 따라 오브젝트 위치를 살짝 이동시킴 (패럴랙스 효과)
+            orb1.style.transform = `translate(${mouseX * 0.03}px, ${mouseY * 0.03}px)`;
+            orb2.style.transform = `translate(${-mouseX * 0.02}px, ${-mouseY * 0.02}px)`;
+        });
+    </script>
+</body>
+</html>
